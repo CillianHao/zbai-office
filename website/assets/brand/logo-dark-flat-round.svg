@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <!-- 知白 · 方案 06「抽象双刃」· 方案 A（柔光漫反射 + 迎光微棱线 · 正顶天光 小尺寸增强校准） -->
+  <defs>
+    <filter id="zb-dark-flat-round-sh" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#02050E" flood-opacity="0.820" />
+    </filter>
+    <filter id="zb-dark-flat-round-tsh" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200">
+      <feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#0D47CC" flood-opacity="0.720" />
+    </filter>
+    <linearGradient id="zb-dark-flat-round-ink" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#EAF0FA" />
+      <stop offset="100%" stop-color="#AEBCD2" />
+    </linearGradient>
+    <linearGradient id="zb-dark-flat-round-blue" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#84B7FF" />
+      <stop offset="50%" stop-color="#2B75FF" />
+      <stop offset="100%" stop-color="#0E358F" />
+    </linearGradient>
+    <linearGradient id="zb-dark-flat-round-rim" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.960" />
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#0A1428" stop-opacity="0.440" />
+    </linearGradient>
+    <linearGradient id="zb-dark-flat-round-blue-rim" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.940" />
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#020D2E" stop-opacity="0.520" />
+    </linearGradient>
+    <clipPath id="zb-dark-flat-round-cu"><polygon points="367.63,245 681.63,245 583.61,385 421.61,385 284.37,581 132.37,581" /></clipPath>
+    <clipPath id="zb-dark-flat-round-cd"><polygon points="510.53,755 196.53,755 294.56,615 456.56,615 593.80,419 745.80,419" /></clipPath>
+    <clipPath id="zb-dark-flat-round-ct"><polygon points="715.63,245 867.63,245 793.41,351 641.41,351" /></clipPath>
+  </defs>
+  <g filter="url(#zb-dark-flat-round-sh)">
+    <polygon fill="url(#zb-dark-flat-round-ink)" points="367.63,245 681.63,245 583.61,385 421.61,385 284.37,581 132.37,581" />
+    <polygon clip-path="url(#zb-dark-flat-round-cu)" fill="none" stroke="url(#zb-dark-flat-round-rim)" stroke-width="28" points="367.63,245 681.63,245 583.61,385 421.61,385 284.37,581 132.37,581" />
+    <polygon fill="url(#zb-dark-flat-round-ink)" points="510.53,755 196.53,755 294.56,615 456.56,615 593.80,419 745.80,419" />
+    <polygon clip-path="url(#zb-dark-flat-round-cd)" fill="none" stroke="url(#zb-dark-flat-round-rim)" stroke-width="28" points="510.53,755 196.53,755 294.56,615 456.56,615 593.80,419 745.80,419" />
+  </g>
+  <g filter="url(#zb-dark-flat-round-tsh)">
+    <polygon fill="url(#zb-dark-flat-round-blue)" points="715.63,245 867.63,245 793.41,351 641.41,351" />
+    <polygon clip-path="url(#zb-dark-flat-round-ct)" fill="none" stroke="url(#zb-dark-flat-round-blue-rim)" stroke-width="28" points="715.63,245 867.63,245 793.41,351 641.41,351" />
+  </g>
+</svg>

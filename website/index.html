@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#111626" />
+<title>知白办公</title>
+<meta name="description" content="知白办公（zbai office）v0.19.1：鲜亮克制的 AI 原生离线办公工作台。7 大原生编辑器（含画板 / Visio）、65 种文件格式、图片轻处理、19 项离线 PDF 工具、端侧语音、Rust 原生宿主，支持任意 AI Agent 与 Harness。" />
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg?v=0.19.15" />
+<link rel="stylesheet" href="assets/site.css?v=0.19.15" />
+</head>
+<body id="top">
+
+<!-- ==================== 悬浮玻璃 Dock ==================== -->
+<div class="nav-shell">
+  <nav class="topbar" id="topbar" aria-label="主导航">
+    <div class="topbar-optics" aria-hidden="true"></div>
+    <a class="brand" href="#top" aria-label="知白办公">
+      <img class="logo-mark" src="assets/brand/logo-dark-flat-round.svg" width="28" height="28" alt="知白办公" />
+      <span class="brand-name" data-i18n="brandName">知白办公</span>
+      <span class="ver" data-ver-full>v0.19.1</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="#ai-studio" data-i18n="navAi">AI 工坊</a>
+      <a href="#workspace" data-i18n="navWork">功能预览</a>
+      <a href="#novelist">
+        <span data-i18n="navNovel">小说家模式</span>
+        <span class="nav-plan-tag" data-i18n="navPlanned">开发中</span>
+      </a>
+      <a href="#integration" data-i18n="navAgent">Agent / MCP</a>
+      <a href="#pricing" data-i18n="navPrice">定价</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="切换语言">
+        <button type="button" class="is-on" data-set-lang="zh">中文</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+
+      <div class="dl-split dl-split-sm" id="nav-dl-split">
+        <button type="button" class="dl-split-main" data-primary-dl-trigger data-target-key="mac-arm64">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+          <span data-i18n="navDl">下载</span>
+        </button>
+        <button type="button" class="dl-split-toggle" aria-label="展开全平台选项" aria-haspopup="menu" aria-expanded="false">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="打开菜单" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 独立置于 .nav-shell 下，避免嵌套于 .topbar 的 backdrop-filter 导致 Chromium 跳过背景虚化 -->
+  <div class="dl-popover dl-popover--right" id="nav-dl-popover" role="menu">
+    <div class="pop-group-label" data-i18n="popDesktop">桌面端 · 现已发布</div>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="mac-arm64">
+      <span class="pop-item-info"><span class="pop-item-title">macOS (Apple Silicon)</span><span class="pop-item-sub" data-pop-sub="mac-arm64">macOS 13+ · .dmg</span></span>
+      <span class="pop-item-badge" data-pop-match="mac-arm64">.dmg</span>
+    </button>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="mac-x64">
+      <span class="pop-item-info"><span class="pop-item-title">macOS (Intel)</span><span class="pop-item-sub" data-pop-sub="mac-x64">macOS 13+ · .dmg</span></span>
+      <span class="pop-item-badge" data-pop-match="mac-x64">.dmg</span>
+    </button>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="win-x64">
+      <span class="pop-item-info"><span class="pop-item-title">Windows (64-bit)</span><span class="pop-item-sub" data-pop-sub="win-x64">Windows 10 / 11 · .exe</span></span>
+      <span class="pop-item-badge" data-pop-match="win-x64">.exe</span>
+    </button>
+    <div class="pop-sep"></div>
+    <div class="pop-group-label" data-i18n="popMobile">移动与更多平台</div>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="android-apk">
+      <span class="pop-item-info"><span class="pop-item-title">Android</span><span class="pop-item-sub" data-i18n="popAndSoon">APK 筹备中 · 敬请期待</span></span>
+      <span class="pop-item-badge is-muted" data-i18n="popSoon">筹备中</span>
+    </button>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="harmony-hap">
+      <span class="pop-item-info"><span class="pop-item-title">HarmonyOS NEXT</span><span class="pop-item-sub" data-i18n="popHarSoon">鸿蒙原生端 · 敬请期待</span></span>
+      <span class="pop-item-badge is-muted" data-i18n="popSoon">筹备中</span>
+    </button>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="ios-store">
+      <span class="pop-item-info"><span class="pop-item-title">iOS / iPadOS</span><span class="pop-item-sub" data-i18n="popIosSoon">App Store 规划中</span></span>
+      <span class="pop-item-badge is-muted" data-i18n="popPlan">规划中</span>
+    </button>
+    <button type="button" class="pop-item" role="menuitem" data-pop-dl="linux-appimage">
+      <span class="pop-item-info"><span class="pop-item-title">Linux</span><span class="pop-item-sub" data-i18n="popLinSoon">AppImage / .deb 规划中</span></span>
+      <span class="pop-item-badge is-muted" data-i18n="popPlan">规划中</span>
+    </button>
+    <a class="pop-foot-link" href="#download" data-jump-all-dl>
+      <span data-i18n="popAll">查看全部平台与更新日志</span>
+      <span>→</span>
+    </a>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#ai-studio" data-i18n="navAi">AI 工坊</a>
+    <a href="#workspace" data-i18n="navWork">功能预览</a>
+    <a href="#novelist"><span data-i18n="navNovel">小说家模式</span><span class="nav-plan-tag" data-i18n="navPlanned">开发中</span></a>
+    <a href="#integration" data-i18n="navAgent">Agent / MCP</a>
+    <a href="#pricing" data-i18n="navPrice">定价</a>
+    <a href="#download" data-i18n="navAllDl">全平台下载</a>
+    <div class="mobile-drawer-lang">
+      <span data-i18n="navLangLabel">语言</span>
+      <div class="lang-switch">
+        <button type="button" class="is-on" data-set-lang="zh">中文</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Hero 区域 ==================== -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-sky-img" src="assets/editorial/hero-sky.webp?v=0.19.9" alt="" width="1600" height="900" decoding="async" />
+    <div class="hero-cloud-track"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <h1 data-i18n-html="heroTitle">知其白，<em>守其黑</em></h1>
+    <p class="hero-sub" data-i18n="heroSub">在本地用 AI 生成、编写并理解每一份文档、画板与图片。</p>
+
+    <div class="hero-actions">
+      <button type="button" class="btn btn-hero-dl" id="hero-dl-btn" data-primary-dl-trigger data-target-key="mac-arm64">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+        <span data-hero-dl-label>下载 macOS 版</span>
+      </button>
+
+      <a class="btn btn-glass" href="#integration" data-i18n="heroAgentBtn">接入任意 AI Agent</a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="hero-trust-bar">
+        <span class="trust-item">
+          <svg class="trust-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <em style="font-style:normal" data-i18n="trust1">文档 0 字节上传</em>
+        </span>
+        <i class="trust-sep" aria-hidden="true"></i>
+        <span class="trust-item">
+          <svg class="trust-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 7V4m6 3V4M9 20v-3m6 3v-3M7 9H4m3 6H4m16-6h-3m3 6h-3"/></svg>
+          <em style="font-style:normal" data-i18n="trust2">Rust 原生内核</em>
+        </span>
+        <i class="trust-sep" aria-hidden="true"></i>
+        <span class="trust-item">
+          <svg class="trust-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z"/></svg>
+          <em style="font-style:normal" data-i18n="trust3">无需注册即用</em>
+        </span>
+      </div>
+    </div>
+
+    <!-- 真实桌面端截图舞台（点击任意截图可放大灯箱查看） -->
+    <div class="stage-wrap">
+      <div class="stage-tabs" role="tablist" aria-label="功能真实截图切换">
+        <button type="button" class="stage-tab is-on" data-stage-tab="home" data-i18n="tabHome">文档中心</button>
+        <button type="button" class="stage-tab" data-stage-tab="docx" data-i18n="tabWord">AI 写 Word</button>
+        <button type="button" class="stage-tab" data-stage-tab="wb" data-i18n="tabWb">画板 / Visio</button>
+        <button type="button" class="stage-tab" data-stage-tab="img" data-i18n="tabImg">图片轻处理</button>
+        <button type="button" class="stage-tab" data-stage-tab="pdf" data-i18n="tabPdfEdit">AI 读 PDF</button>
+        <button type="button" class="stage-tab" data-stage-tab="xlsx" data-i18n="tabExcel">AI 做 Excel</button>
+        <button type="button" class="stage-tab" data-stage-tab="ask" data-i18n="tabAsk">跨文档 AI</button>
+        <button type="button" class="stage-tab" data-stage-tab="pdftools" data-i18n="tabPdfTools">PDF 工具箱</button>
+      </div>
+
+      <div class="stage-shell">
+        <div class="stage-pane is-on" data-stage-pane="home">
+          <div class="shot-frame">
+            <img fetchpriority="high" decoding="async" src="assets/shots/home-dark.webp?v=0.19.1" alt="知白办公守黑 Dark 文档中心实拍" data-lightbox data-cap-key="capHome" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capHome">文档中心 · 书架分组与本地天气</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="docx">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/editor-docx.webp?v=0.19.1" alt="知白办公桌面端 Word 编辑器实拍" data-lightbox data-cap-key="capDocx" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capDocx">Word 原生编辑 · AI 润色与修订追踪</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="wb">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" id="hero-wb-img" src="assets/shots/editor-whiteboard-dark.webp?v=0.19.1" alt="知白画板编辑器桌面端实拍" data-lightbox data-cap-key="capWb" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left">
+              <span class="shot-pill shot-pill--blue" data-i18n="wbBuiltShot">真实画板引擎</span>
+              <span data-i18n="capWb">画板 / Visio · 6 种护眼画布主题</span>
+            </div>
+            <div class="wb-theme-bar" data-wb-group="hero">
+              <button type="button" class="wb-theme-btn is-on" data-wb-shot="dark"><span class="wb-dot wb-dot--dark"></span><span data-i18n="wbDark">深灰</span></button>
+              <button type="button" class="wb-theme-btn" data-wb-shot="warm"><span class="wb-dot wb-dot--warm"></span><span data-i18n="wbWarm">暖纸</span></button>
+              <button type="button" class="wb-theme-btn" data-wb-shot="sage"><span class="wb-dot wb-dot--sage"></span><span data-i18n="wbSage">淡绿</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="img">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/editor-image.webp?v=0.19.1" alt="知白办公图片轻处理工作台桌面端实拍" data-lightbox data-cap-key="capImg" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capImg">图片轻处理 · 离线 OCR、裁剪打码与 EXIF 清理</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="pdf">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/editor-pdf.webp?v=0.19.1" alt="知白办公桌面端 PDF 阅读与批注实拍" data-lightbox data-cap-key="capPdf" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capPdf">PDF 双栏阅读、批注与 AI 伴读</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="xlsx">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/editor-xlsx.webp?v=0.19.1" alt="知白办公桌面端 Excel 编辑器实拍" data-lightbox data-cap-key="capXlsx" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capXlsx">Excel 表格与 Rust 高速公式引擎</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="ask">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/ai-ask.webp?v=0.19.1" alt="知白办公跨文档 AI 问答实拍" data-lightbox data-cap-key="capAsk" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capAsk">跨文档 @ 引用与页码溯源问答</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+
+        <div class="stage-pane" data-stage-pane="pdftools">
+          <div class="shot-frame">
+            <img loading="lazy" decoding="async" src="assets/shots/pdf-tools.webp?v=0.19.1" alt="知白办公 19 项离线 PDF 工具箱实拍" data-lightbox data-cap-key="capPdfTools" />
+          </div>
+          <div class="shot-bar">
+            <div class="shot-bar-left"><span class="shot-pill" data-i18n="realShot">桌面实拍</span><span data-i18n="capPdfTools">19 项离线 PDF 专业工具箱</span></div>
+            <span class="shot-zoom-hint" data-i18n="zoomHint">点击图片放大查看</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 核心数据与 65 种精确格式 ==================== -->
+  <section class="stats-band rv">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-val" data-i18n="s1v">7 大</div><div class="stat-lbl" data-i18n="s1l">原生编辑器（含画板）</div></div>
+        <div class="stat-card"><div class="stat-val" data-i18n="s2v">65 种</div><div class="stat-lbl" data-i18n="s2l">真实支持文件格式</div></div>
+        <div class="stat-card"><div class="stat-val" data-i18n="s3v">19 项</div><div class="stat-lbl" data-i18n="s3l">离线 PDF 专业工具</div></div>
+        <div class="stat-card"><div class="stat-val" data-i18n="s4v">42 项</div><div class="stat-lbl" data-i18n="s4l">开箱 AI 专业技能</div></div>
+      </div>
+      <div class="fmt-strip">
+        <span class="fmt-chip" data-i18n="fmt1">Office · DOCX/DOC/XLSX/XLS/PPTX/PPT</span>
+        <span class="fmt-chip" data-i18n="fmt2">PDF 与画板 · PDF/WHITEBOARD/VSDX/VSDM</span>
+        <span class="fmt-chip" data-i18n="fmt3">标记与电子书 · MD/HTML/EPUB/ODT/RTF/STL</span>
+        <span class="fmt-chip" data-i18n="fmt4">12 种图片 · PNG/JPG/WebP/SVG/AVIF/HEIC</span>
+        <span class="fmt-chip" data-i18n="fmt5">34 种文本配置代码 · SQL/JSON/YAML/PY/TS/GO/RS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AI 工坊 ==================== -->
+  <section class="section section-band rv" id="ai-studio">
+    <div class="wrap">
+      <div class="sec-head" data-anim>
+        <span class="kicker kicker--violet" data-i18n="aiKicker">AI STUDIO</span>
+        <h2 class="sec-title" data-i18n-html="aiTitle">一句话生成，<em>原位</em>修订。</h2>
+        <p class="sec-sub" data-i18n="aiSub">官方 AI、41+ 自定义模型与本地 Ollama 自由切换。</p>
+      </div>
+
+      <div class="ai-grid">
+        <div class="ai-panel" data-anim>
+          <div class="pill-row">
+            <button type="button" class="seg-btn is-on" data-ai-mode="generate" data-i18n="aiM1">01 生成文档</button>
+            <button type="button" class="seg-btn" data-ai-mode="write" data-i18n="aiM2">02 修订追踪</button>
+            <button type="button" class="seg-btn" data-ai-mode="understand" data-i18n="aiM3">03 跨文档问答</button>
+          </div>
+
+          <div class="pill-row" id="ai-sub-pills">
+            <button type="button" class="seg-btn is-on" data-gen-kind="docx" data-i18n="aiKDoc">Word</button>
+            <button type="button" class="seg-btn" data-gen-kind="xlsx" data-i18n="aiKXls">Excel</button>
+            <button type="button" class="seg-btn" data-gen-kind="pptx" data-i18n="aiKPpt">PPT</button>
+            <button type="button" class="seg-btn" data-gen-kind="whiteboard" data-i18n="aiKWb">画板</button>
+          </div>
+
+          <div class="sim-box">
+            <div class="sim-top">
+              <span class="sim-tag" id="sim-tag">ZBAI AI · WORD</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="ftype-chip ftype-doc" id="sim-chip">DOCX</span>
+                <span style="font-size:12px;color:var(--ink-3);font-family:var(--font-mono)" id="sim-file">产品规划.docx</span>
+              </div>
+            </div>
+            <p class="sim-prompt" id="sim-prompt"></p>
+            <ul class="step-list" id="sim-steps"></ul>
+            <div id="sim-out"></div>
+          </div>
+
+          <div class="provider-card">
+            <div class="ai-shot-meta">
+              <h3 data-i18n="aiP3T">41+ 自定义模型 &amp; 本地 Ollama</h3>
+              <span class="shot-pill shot-pill--blue">BYO API Key</span>
+            </div>
+            <div class="provider-wall">
+              <span class="prov-chip">DeepSeek</span>
+              <span class="prov-chip">OpenAI</span>
+              <span class="prov-chip">Claude</span>
+              <span class="prov-chip">Gemini</span>
+              <span class="prov-chip">Qwen</span>
+              <span class="prov-chip">GLM</span>
+              <span class="prov-chip">Kimi</span>
+              <span class="prov-chip prov-chip--local" data-i18n="provLocal">本地 Ollama</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-side-grid">
+          <div class="ai-shot-card">
+            <img loading="lazy" decoding="async" src="assets/shots/ai-skills.webp?v=0.19.1" alt="知白办公 42 项 AI 专业技能实拍" data-lightbox data-cap-key="aiP1T" />
+            <div class="ai-shot-meta">
+              <h3 data-i18n="aiP1T">42 项专业技能</h3>
+              <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+            </div>
+            <div class="tag-strip" id="ai-p1-tags"></div>
+          </div>
+
+          <div class="ai-shot-card">
+            <img loading="lazy" decoding="async" src="assets/shots/ai-ask.webp?v=0.19.1" alt="知白办公跨文档 AI 问答实拍" data-lightbox data-cap-key="aiP2T" />
+            <div class="ai-shot-meta">
+              <h3 data-i18n="aiP2T">跨文档溯源</h3>
+              <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+            </div>
+            <div class="tag-strip" id="ai-p2-tags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Bento 功能预览（实景底图 + 全部真实桌面截图） ==================== -->
+  <section class="section rv" id="workspace">
+    <div class="wrap">
+      <div class="sec-head" data-anim>
+        <span class="kicker" data-i18n="bentoKicker">VISUAL WORKSPACE</span>
+        <h2 class="sec-title" data-i18n-html="bentoTitle">看得见的<em>真实</em>界面与护眼体验。</h2>
+        <p class="sec-sub" data-i18n="bentoSub">保留全部桌面端真实截图，点击任意画面即可高清放大。</p>
+      </div>
+
+      <div class="bento">
+        <!-- 1. 画板 / Visio（金色沙丘底图 + 真实编译画板 3 主题截图切换） -->
+        <article class="b-card b-span-7">
+          <div class="b-photo b-photo--gold" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="assets/editorial/card-canvas.webp" alt="" width="864" height="1152" />
+          </div>
+          <div class="b-head">
+            <div>
+              <span class="shot-pill shot-pill--amber" style="width:fit-content" data-i18n="wbCardK">WHITEBOARD &amp; VISIO</span>
+              <h3 data-i18n="wbCardT">画板与 Visio，一窗绘制。</h3>
+              <p data-i18n="wbCardP">6 种护眼画布 · Mermaid / draw.io / Excalidraw 导入。</p>
+            </div>
+            <div class="wb-theme-bar" data-wb-group="bento">
+              <button type="button" class="wb-theme-btn is-on" data-wb-shot="dark"><span class="wb-dot wb-dot--dark"></span><span data-i18n="wbDark">深灰</span></button>
+              <button type="button" class="wb-theme-btn" data-wb-shot="warm"><span class="wb-dot wb-dot--warm"></span><span data-i18n="wbWarm">暖纸</span></button>
+              <button type="button" class="wb-theme-btn" data-wb-shot="sage"><span class="wb-dot wb-dot--sage"></span><span data-i18n="wbSage">淡绿</span></button>
+            </div>
+          </div>
+          <div class="b-body">
+            <div class="b-shot">
+              <img loading="lazy" decoding="async" id="bento-wb-img" src="assets/shots/editor-whiteboard-dark.webp?v=0.19.1" alt="知白画板编辑器桌面端实拍" data-lightbox data-cap-key="wbCardT" />
+            </div>
+            <div class="b-badges">
+              <span class="b-badge" data-i18n="wbCardB1">导出 PNG / SVG / PDF / .vsdx</span>
+              <span class="b-badge" data-i18n="wbCardB2">一键插入 Word 与 PPT</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 图片轻处理工作台（真实桌面端 ImageViewer 实拍） -->
+        <article class="b-card b-span-5">
+          <div class="b-head">
+            <div>
+              <span class="shot-pill shot-pill--blue" style="width:fit-content" data-i18n="imgCardK">IMAGE STUDIO</span>
+              <h3 data-i18n="imgCardT">图片轻处理工作台。</h3>
+              <p data-i18n="imgCardP">离线 OCR、9 种裁剪比例、打码漂白与 EXIF 清理。</p>
+            </div>
+            <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+          </div>
+          <div class="b-body">
+            <div class="b-shot">
+              <img loading="lazy" decoding="async" src="assets/shots/editor-image.webp?v=0.19.1" alt="知白办公图片轻处理工作台桌面端实拍" data-lightbox data-cap-key="imgCardT" />
+            </div>
+            <div class="b-badges">
+              <span class="b-badge" data-i18n="imgTag1">离线 OCR</span>
+              <span class="b-badge" data-i18n="imgTag2">9 种裁剪比例</span>
+              <span class="b-badge" data-i18n="imgTag3">打码漂白</span>
+              <span class="b-badge" data-i18n="imgTag4">插入 Word / PPT / 画板</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 知白 / 守黑双主题（真实 home-dark.webp / home-light.webp 切换） -->
+        <article class="b-card b-span-6">
+          <div class="b-head">
+            <div>
+              <h3 data-i18n="themeCardT">知白 Light / 守黑 Dark</h3>
+              <p data-i18n="themeCardP">原子无闪烁切换 · 22 种语言含 RTL · 节日皮肤。</p>
+            </div>
+            <div class="lang-switch">
+              <button type="button" class="is-on" data-home-theme="dark" data-i18n="tDark">守黑 Dark</button>
+              <button type="button" data-home-theme="light" data-i18n="tLight">知白 Light</button>
+            </div>
+          </div>
+          <div class="b-body">
+            <div class="b-shot">
+              <img loading="lazy" decoding="async" id="home-theme-img" src="assets/shots/home-dark.webp?v=0.19.1" alt="知白办公桌面端双主题实拍" data-lightbox data-cap-key="themeCardT" />
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. PPT 模板库（真实 ppt-library.webp） -->
+        <article class="b-card b-span-6">
+          <div class="b-head">
+            <div>
+              <h3 data-i18n="pptCardT">中文 PPT 模板库</h3>
+              <p data-i18n="pptCardP">内置多套高清商务与汇报模板，离线一键套用。</p>
+            </div>
+            <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+          </div>
+          <div class="b-body">
+            <div class="b-shot">
+              <img loading="lazy" decoding="async" src="assets/shots/ppt-library.webp?v=0.19.1" alt="知白办公中文 PPT 模板库实拍" data-lightbox data-cap-key="pptCardT" />
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 端侧离线语音工坊（真实 voice-workshop.webp） -->
+        <article class="b-card b-span-7">
+          <div class="b-head">
+            <div>
+              <h3 data-i18n="voiceCardT">端侧离线语音工坊</h3>
+              <p data-i18n="voiceCardP">音频全程不离本机（sherpa-onnx）。</p>
+            </div>
+            <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+          </div>
+          <div class="b-body">
+            <div class="b-shot">
+              <img loading="lazy" decoding="async" src="assets/shots/voice-workshop.webp?v=0.19.1" alt="知白办公端侧离线语音工坊实拍" data-lightbox data-cap-key="voiceCardT" />
+            </div>
+            <div class="b-badges">
+              <span class="b-badge" data-i18n="vTag1">实时双录转写</span>
+              <span class="b-badge" data-i18n="vTag2">说话人分离</span>
+              <span class="b-badge" data-i18n="vTag3">4 套纪要模板</span>
+              <span class="b-badge" data-i18n="vTag4">有声书渲染</span>
+              <span class="b-badge" data-i18n="vTag5">声音克隆</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Rust 原生宿主与零上传隐私（翠绿远山写真） -->
+        <article class="b-card b-span-5">
+          <div class="b-photo b-photo--emerald" aria-hidden="true">
+            <img loading="lazy" decoding="async" src="assets/editorial/card-privacy.webp" alt="" width="864" height="1152" />
+          </div>
+          <div class="b-head">
+            <div>
+              <span class="shot-pill" style="width:fit-content" data-i18n="privK">RUST NATIVE &amp; PRIVACY</span>
+              <h3 data-i18n="privT">全部离线，零字节上传。</h3>
+              <p data-i18n="privP">Rust 原生宿主替代 Node 24 Sidecar，闲置 10 分钟自动回收内存。</p>
+            </div>
+          </div>
+          <div class="b-body">
+            <div class="b-badges">
+              <span class="b-badge" data-i18n="privB1">Keychain / DPAPI 凭据加密</span>
+              <span class="b-badge" data-i18n="privB2">Ed25519 离线签名许可</span>
+              <span class="b-badge" data-i18n="privB3">无遥测 · 无广告 · 无埋点</span>
+              <span class="b-badge">Electron 43.9.2</span>
+              <span class="b-badge">WinRT / Vision OCR</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 19 项离线 PDF 工具箱 ==================== -->
+  <section class="section section-band rv" id="pdf-tools">
+    <div class="wrap">
+      <div class="pdf-layout">
+        <div>
+          <span class="kicker" data-i18n="pdfKicker">19 OFFLINE PDF TOOLS</span>
+          <h2 class="sec-title" data-i18n-html="pdfTitle">19 项 PDF 工具，<em>零</em>上传。</h2>
+          <p class="sec-sub" style="margin-bottom:18px" data-i18n="pdfSub">转换、整理、OCR 与物理脱敏，全部在本地完成。</p>
+          <div class="b-shot">
+            <img loading="lazy" decoding="async" src="assets/shots/pdf-tools.webp?v=0.19.1" alt="知白办公 19 项离线 PDF 工具箱实拍" data-lightbox data-cap-key="capPdfTools" />
+          </div>
+        </div>
+        <div>
+          <div class="pill-row">
+            <button type="button" class="seg-btn is-on" data-pdf-cat="all" data-i18n="pdfCatAll">全部 19 项</button>
+            <button type="button" class="seg-btn" data-pdf-cat="convert" data-i18n="pdfCatConv">格式转换 6</button>
+            <button type="button" class="seg-btn" data-pdf-cat="organize" data-i18n="pdfCatOrg">页面整理 5</button>
+            <button type="button" class="seg-btn" data-pdf-cat="smart" data-i18n="pdfCatSmart">端侧智能 3</button>
+            <button type="button" class="seg-btn" data-pdf-cat="security" data-i18n="pdfCatSec">安全脱敏 5</button>
+          </div>
+          <div class="pdf-grid" id="pdf-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 小说家模式预览（开发中 · 2x Retina 交互原型深色全屏截图） ==================== -->
+  <section class="section rv" id="novelist">
+    <div class="wrap">
+      <div class="sec-head is-center" data-anim>
+        <span class="kicker" data-i18n="novelBadge">开发中 · IN DEVELOPMENT</span>
+        <h2 class="sec-title" data-i18n-html="novelTitle">小说家模式，<em>独立</em>创作扩展。</h2>
+        <p class="sec-sub" data-i18n="novelSub">以下为交互原型深色全屏实拍；可选开启，关闭时办公工作台零残留。</p>
+      </div>
+
+      <div style="text-align:center" data-anim data-delay="1">
+        <div class="novelist-tabs" role="tablist">
+          <button type="button" class="stage-tab is-on" data-novel-tab="wizard" data-i18n="novTab1">AI 5 步开书</button>
+          <button type="button" class="stage-tab" data-novel-tab="outline" data-i18n="novTab2">三级大纲工作台</button>
+          <button type="button" class="stage-tab" data-novel-tab="graph" data-i18n="novTab3">交互关系图谱</button>
+          <button type="button" class="stage-tab" data-novel-tab="writer" data-i18n="novTab4">沉浸码字台</button>
+        </div>
+      </div>
+
+      <div class="novel-pane is-on" data-novel-pane="wizard">
+        <div class="novel-frame">
+          <img loading="lazy" decoding="async" src="assets/shots/novelist-wizard.webp?v=0.19.2" alt="知白小说家模式 AI 5 步开书流水线原型实拍" data-lightbox data-cap-key="novCap1" />
+          <div class="novel-caption">
+            <span data-i18n="novCap1">AI 5 步开书流水线：选类型文风 → 故事大纲 → 全书总纲 → 章纲 → 细纲试写</span>
+            <span class="shot-pill shot-pill--blue" data-i18n="novelTag">开发中 · 原型实拍</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="novel-pane" data-novel-pane="outline">
+        <div class="novel-frame">
+          <img loading="lazy" decoding="async" src="assets/shots/novelist-outline.webp?v=0.19.2" alt="知白小说家模式三级大纲工作台原型实拍" data-lightbox data-cap-key="novCap2" />
+          <div class="novel-caption">
+            <span data-i18n="novCap2">三级大纲工作台：总纲世界观、卷章列表与场景节拍字数精准控盘</span>
+            <span class="shot-pill shot-pill--blue" data-i18n="novelTag">开发中 · 原型实拍</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="novel-pane" data-novel-pane="graph">
+        <div class="novel-frame">
+          <img loading="lazy" decoding="async" src="assets/shots/novelist-graph.webp?v=0.19.2" alt="知白小说家模式交互人物关系图谱原型实拍" data-lightbox data-cap-key="novCap3" />
+          <div class="novel-caption">
+            <span data-i18n="novCap3">交互式人物关系图谱：按卷切换时间切片，AI 校验关系一致性</span>
+            <span class="shot-pill shot-pill--blue" data-i18n="novelTag">开发中 · 原型实拍</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="novel-pane" data-novel-pane="writer">
+        <div class="novel-frame">
+          <img loading="lazy" decoding="async" src="assets/shots/novelist-writer.webp?v=0.19.2" alt="知白小说家模式沉浸码字台原型实拍" data-lightbox data-cap-key="novCap4" />
+          <div class="novel-caption">
+            <span data-i18n="novCap4">沉浸码字台：自动装配上下文、去 AI 味精修与防吃书审校</span>
+            <span class="shot-pill shot-pill--blue" data-i18n="novelTag">开发中 · 原型实拍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 通用 Agent CLI & MCP ==================== -->
+  <section class="section section-band rv" id="integration">
+    <div class="wrap">
+      <div class="sec-head" data-anim>
+        <span class="kicker kicker--emerald" data-i18n="agentKicker">UNIVERSAL CLI &amp; MCP</span>
+        <h2 class="sec-title" data-i18n-html="agentTitle">接入<em>任意</em> AI Agent 与 Harness。</h2>
+        <p class="sec-sub" data-i18n="agentLead">内置无头命令行 zbai 与 stdio / HTTP MCP，适配所有支持 CLI、Skill 或 MCP 的智能体与工作流。</p>
+      </div>
+
+      <div class="agent-grid" data-anim data-delay="1">
+        <div>
+          <div class="code-card">
+            <div class="code-head">
+              <div class="code-tabs">
+                <button type="button" class="code-tab is-on" data-code-tab="cli">zbai CLI</button>
+                <button type="button" class="code-tab" data-code-tab="whiteboard">whiteboard</button>
+                <button type="button" class="code-tab" data-code-tab="stdio">stdio MCP</button>
+                <button type="button" class="code-tab" data-code-tab="http">HTTP :10225</button>
+              </div>
+              <button type="button" class="copy-btn" id="copy-code-btn" data-i18n="copyBtn">复制</button>
+            </div>
+            <pre class="code-pre" id="code-pre"><code></code></pre>
+          </div>
+
+          <div class="agent-hub">
+            <div class="hub-core" data-i18n="hubCore">知白本地引擎 · zbai CLI / MCP</div>
+            <div class="hub-chips">
+              <span class="hub-chip">DeepSeek Harness</span>
+              <span class="hub-chip">ChatGPT</span>
+              <span class="hub-chip">Claude Code</span>
+              <span class="hub-chip">Claude Desktop</span>
+              <span class="hub-chip">Cursor</span>
+              <span class="hub-chip">OpenAI Codex</span>
+              <span class="hub-chip">Gemini CLI</span>
+              <span class="hub-chip">GitHub Copilot</span>
+              <span class="hub-chip">OpenCode</span>
+              <span class="hub-chip">Antigravity</span>
+            </div>
+            <p class="hub-more" data-i18n="hubMore">以及任意支持 CLI / Skill / MCP 的 Agent 与 Harness</p>
+          </div>
+        </div>
+
+        <div class="ai-shot-card">
+          <img loading="lazy" decoding="async" src="assets/shots/settings-integration.webp?v=0.19.1" alt="知白办公设置与集成面板实拍" data-lightbox data-cap-key="agentShotCap" />
+          <div class="ai-shot-meta">
+            <h3 data-i18n="agentShotCap">设置 → 集成：一键安装 Skill 与 MCP</h3>
+            <span class="shot-pill" data-i18n="realShot">桌面实拍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 定价 ==================== -->
+  <section class="section rv" id="pricing">
+    <div class="wrap">
+      <div class="sec-head is-center" data-anim>
+        <span class="kicker" data-i18n="priceKicker">PRICING</span>
+        <h2 class="sec-title" data-i18n-html="priceTitle">本地核心免费，<em>云端</em>按需。</h2>
+      </div>
+
+      <div class="price-grid">
+        <div class="p-card">
+          <h3 data-i18n="pFreeN">免费版</h3>
+          <p class="p-desc" data-i18n="pFreeD">本地阅读、7 大编辑器与自配 API Key</p>
+          <div class="p-price">¥0 <small data-i18n="pFreePer">/ 永久</small></div>
+          <p class="p-meta" data-i18n="pFreeM">个人与学习零门槛上手</p>
+          <ul class="p-list">
+            <li data-i18n="pFreeF1">65 种格式阅读、7 大编辑器（含画板）与语音</li>
+            <li data-i18n="pFreeF2">图片轻处理、PDF 基础整理与导出图片</li>
+            <li data-i18n="pFreeF3">OCR 10 页/日 · PDF 转 Word 3 次/日</li>
+            <li data-i18n="pFreeF4">赠官方 AI 2 万 tokens + 41+ 自配 Key</li>
+          </ul>
+          <a class="btn btn-outline" href="#download" data-i18n="pFreeBtn">免费下载客户端</a>
+          <p class="p-note" data-i18n="pFreeNote">无需注册，离线可用</p>
+        </div>
+
+        <div class="p-card is-pop">
+          <span class="p-pop-tag" data-i18n="pVipPop">推荐方案</span>
+          <h3 data-i18n="pVipN">知白会员 · 年卡</h3>
+          <p class="p-desc" data-i18n="pVipD">官方 AI 大额度、19 项 PDF 与中文模板库</p>
+          <div class="p-price">¥99 <small data-i18n="pVipPer">/ 年</small></div>
+          <p class="p-meta" data-i18n="pVipM">折合月均 ¥8.3（原价 ¥216）</p>
+          <ul class="p-list">
+            <li data-i18n="pVipF1">包含免费版全部本地能力</li>
+            <li data-i18n="pVipF2">官方 AI 200 万 tokens · 联网搜索不限</li>
+            <li data-i18n="pVipF3">OCR、转 Word/Excel 与批量队列不限次</li>
+            <li data-i18n="pVipF4">20 GB 云存储与全部 PPT 模板</li>
+          </ul>
+          <a class="btn btn-primary" href="#download" data-i18n="pVipBtn">下载并在应用内升级</a>
+          <p class="p-note" data-i18n="pVipNote">另支持月卡 ¥12 / 季卡 ¥30</p>
+        </div>
+
+        <div class="p-card">
+          <h3 data-i18n="pProN">知白 Pro · 永久版</h3>
+          <p class="p-desc" data-i18n="pProD">一次买断，持续享桌面端版本迭代</p>
+          <div class="p-price">¥299 <small data-i18n="pProPer">/ 一次</small></div>
+          <p class="p-meta" data-i18n="pProM">Ed25519 离线签名许可，永久有效</p>
+          <ul class="p-list">
+            <li data-i18n="pProF1">全部会员权益与专业工具永久有效</li>
+            <li data-i18n="pProF2">官方 AI 500 万 tokens + 100 GB 云存储</li>
+            <li data-i18n="pProF3">桌面端后续大版本免费升级</li>
+            <li data-i18n="pProF4">加油包：¥9.9 / 100 万 · ¥39 / 500 万</li>
+          </ul>
+          <a class="btn btn-outline" href="#download" data-i18n="pProBtn">下载了解 Pro</a>
+          <p class="p-note" data-i18n="pProNote">断网环境照常验证权益</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 系统专属下载横幅（默认单系统聚焦，一键展开全平台） ==================== -->
+  <section class="section rv" id="download">
+    <div class="wrap">
+      <div class="dl-banner" data-anim>
+        <div class="dl-banner-bg" aria-hidden="true">
+          <img loading="lazy" decoding="async" src="assets/editorial/cta-horizon.webp" alt="" width="864" height="530" />
+        </div>
+        <div class="dl-banner-inner">
+          <div>
+            <span class="kicker kicker--emerald" data-i18n="dlKicker">DOWNLOAD</span>
+            <h2 class="sec-title" data-i18n="dlTitle">下载知白办公</h2>
+            <p class="sec-sub" data-i18n="dlSub">已为你自动匹配当前系统；随时可展开全平台列表。</p>
+          </div>
+          <div class="dl-focused-card" id="dl-focused-card"></div>
+        </div>
+
+        <div class="dl-all-wrap">
+          <button type="button" class="dl-all-toggle" id="dl-all-toggle" aria-expanded="false" aria-controls="dl-all-panel">
+            <span data-toggle-text data-i18n="dlAllOpen">查看全平台下载（macOS / Windows / Android / 鸿蒙 / iOS / Linux）</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="dl-all-panel" id="dl-all-panel">
+          <button type="button" class="dl-tile" data-tile-os="mac" data-dl-soon="mac-arm64">
+            <div class="dl-tile-top"><b>macOS (Apple Silicon)</b><span class="dl-badge is-live" data-i18n="tilePub">已发布</span></div>
+            <small>macOS 13+ · .dmg <span data-tile-size="mac-arm64"></span></small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="mac" data-dl-soon="mac-x64">
+            <div class="dl-tile-top"><b>macOS (Intel)</b><span class="dl-badge is-live" data-i18n="tilePub">已发布</span></div>
+            <small>macOS 13+ · .dmg <span data-tile-size="mac-x64"></span></small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="win" data-dl-soon="win-x64">
+            <div class="dl-tile-top"><b>Windows (64-bit)</b><span class="dl-badge is-live" data-i18n="tilePub">已发布</span></div>
+            <small>Windows 10 / 11 · .exe <span data-tile-size="win-x64"></span></small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="android" data-dl-soon="android-apk">
+            <div class="dl-tile-top"><b>Android</b><span class="dl-badge is-soon" data-i18n="tileSoon">筹备中</span></div>
+            <small data-i18n="popAndSoon">APK 筹备中 · 敬请期待</small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="harmony" data-dl-soon="harmony-hap">
+            <div class="dl-tile-top"><b>HarmonyOS NEXT</b><span class="dl-badge is-soon" data-i18n="tileSoon">筹备中</span></div>
+            <small data-i18n="popHarSoon">鸿蒙原生端 · 敬请期待</small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="ios" data-dl-soon="ios-store">
+            <div class="dl-tile-top"><b>iOS / iPadOS</b><span class="dl-badge is-soon" data-i18n="tilePlan">规划中</span></div>
+            <small data-i18n="popIosSoon">App Store 规划中</small>
+          </button>
+          <button type="button" class="dl-tile" data-tile-os="linux" data-dl-soon="linux-appimage">
+            <div class="dl-tile-top"><b>Linux</b><span class="dl-badge is-soon" data-i18n="tilePlan">规划中</span></div>
+            <small data-i18n="popLinSoon">AppImage / .deb 规划中</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 更新日志 ==================== -->
+  <section class="section rv" id="changelog">
+    <div class="wrap">
+      <div class="sec-head" data-anim>
+        <span class="kicker" data-i18n="logKicker">CHANGELOG</span>
+        <h2 class="sec-title" data-i18n-html="logTitle">持续迭代，<em>清晰</em>记录。</h2>
+      </div>
+      <div class="log-list">
+        <div class="log-item">
+          <span class="log-ver" data-ver-full>v0.19.1</span>
+          <div>
+            <h3 data-i18n="l1T">Rust 原生宿主、内存自动回收与双端无闪烁升级</h3>
+            <p data-i18n="l1P">替代 Node 24 Sidecar，落地 Ed25519 离线验签、模板加密与闲置 10 分钟子进程回收。</p>
+          </div>
+        </div>
+        <div class="log-item">
+          <span class="log-ver">v0.19.0</span>
+          <div>
+            <h3 data-i18n="l2T">画板 / Visio 编辑器、本地图片轻处理与 WinRT / Vision OCR</h3>
+            <p data-i18n="l2P">支持 .whiteboard / .vsdx / .vsdm 与 6 种护眼画布；升级 Electron 43.9.2 与 Rust 表格引擎。</p>
+          </div>
+        </div>
+        <div class="log-item">
+          <span class="log-ver">v0.18.x</span>
+          <div>
+            <h3 data-i18n="l3T">通用 zbai CLI、MCP 双协议、22 种语言与 PPT 模板库</h3>
+            <p data-i18n="l3P">上线无头 CLI 与 HTTP MCP（10225）实时编辑，支持任意 Agent / Harness 接入。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 页脚（协议与隐私均站内弹窗，零外部私有仓库链接） ==================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <img class="logo-mark" src="assets/brand/logo-dark-flat-round.svg" width="28" height="28" alt="知白办公" />
+          <span class="brand-name" data-i18n="brandName">知白办公</span>
+        </a>
+        <p data-i18n="footSlogan">知其白，守其黑。本地优先的 AI 办公与创作工作台。</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footCol1">产品</h4>
+        <a href="#ai-studio" data-i18n="navAi">AI 工坊</a>
+        <a href="#workspace" data-i18n="navWork">功能预览</a>
+        <a href="#novelist" data-i18n="footLinkNovel">小说家模式（开发中）</a>
+        <a href="#integration" data-i18n="navAgent">Agent / MCP</a>
+        <a href="#pricing" data-i18n="navPrice">定价</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footCol2">获取</h4>
+        <a href="#download" data-i18n="footLinkDl">系统专属下载</a>
+        <a href="#download" data-jump-all-dl data-i18n="footLinkAll">全平台下载矩阵</a>
+        <a href="#changelog" data-i18n="dlViewLog">查看更新日志</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footCol3">协议与隐私</h4>
+        <button type="button" data-open-doc="privacy" data-i18n="legalPrivacy">隐私政策</button>
+        <button type="button" data-open-doc="membership" data-i18n="legalMember">会员服务条款</button>
+        <button type="button" data-open-doc="thirdparty" data-i18n="legalThird">第三方许可声明</button>
+      </div>
+      <div class="foot-col foot-contact">
+        <h4 data-i18n="footCol4">联系我们</h4>
+        <div class="foot-contact-body">
+          <div class="foot-contact-list">
+            <a class="foot-contact-item" href="mailto:support@zbaidoc.com">
+              <span class="fc-label" data-i18n="contactEmail">邮箱</span>
+              <span class="fc-val">support@zbaidoc.com</span>
+            </a>
+            <button type="button" class="foot-contact-item" data-copy-text="zbaidoc_support" data-copy-toast="copiedWechat">
+              <span class="fc-label" data-i18n="contactWechat">微信</span>
+              <span class="fc-val">zbaidoc_support</span>
+            </button>
+            <a class="foot-contact-item" href="https://github.com/CillianHao/zbai-office/issues" target="_blank" rel="noopener noreferrer">
+              <span class="fc-label" data-i18n="contactIssues">反馈</span>
+              <span class="fc-val">GitHub Issues</span>
+            </a>
+          </div>
+          <div class="foot-qr-wrap">
+            <div class="foot-qr-box">
+              <img src="assets/brand/wechat-qr.webp?v=0.19.15" alt="知白办公客服微信二维码" width="84" height="84" decoding="async" data-lightbox data-cap-key="contactQrCap" />
+            </div>
+            <span class="foot-qr-hint" data-i18n="contactQrHint">微信扫码联系</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 知白办公 · zbaidoc.com</span>
+      <span data-i18n="footBottomR">ZBAI OFFICE v0.19.1 · LOCAL FIRST · ZERO TELEMETRY</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 协议与隐私弹窗 -->
+<div class="modal-wrap" id="doc-modal-wrap" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="dm-title">协议</h3>
+      <button type="button" class="modal-close" id="dm-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="dm-body"></div>
+  </div>
+</div>
+
+<!-- 高清截图灯箱 -->
+<div class="modal-wrap" id="lightbox-wrap" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <div class="lightbox-card">
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-cap">
+      <span id="lb-cap"></span>
+      <button type="button" class="modal-close" id="lb-close" aria-label="关闭">✕</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="back-top" id="back-to-top" aria-label="返回顶部" title="返回顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js?v=0.19.15"></script>
+</body>
+</html>

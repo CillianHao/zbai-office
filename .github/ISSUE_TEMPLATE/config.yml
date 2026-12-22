@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 官方网站（下载与产品介绍）
+    url: http://www.zbaidoc.com
+    about: 前往知白办公官方网站获取最新安装包
+  - name: 官方使用手册
+    url: https://github.com/CillianHao/zbai-office/blob/main/docs/README.md
+    about: 查阅快速上手、编辑器、AI 技能、PDF 工具与 CLI/MCP 指南
+  - name: 更新日志与校验值
+    url: https://github.com/CillianHao/zbai-office/blob/main/CHANGELOG.md
+    about: 查看版本发布记录与安装包 SHA-256 校验值
+  - name: 联系方式（邮箱 / 微信）
+    url: https://github.com/CillianHao/zbai-office/blob/main/CONTACT.md
+    about: 退款开票、隐私数据请求与商务合作请通过官方邮箱或客服微信联系

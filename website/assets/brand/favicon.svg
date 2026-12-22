@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 80 840 840">
+  <!-- 知白办公 · 透明底色自适应浏览器标签图标（亮色标签深墨蓝刃 / 暗色标签纯白蓝刃） -->
+  <defs>
+    <linearGradient id="zb-fav-ink-light" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#525D73" />
+      <stop offset="46%" stop-color="#161A24" />
+      <stop offset="100%" stop-color="#020306" />
+    </linearGradient>
+    <linearGradient id="zb-fav-blue-light" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7EB2FF" />
+      <stop offset="50%" stop-color="#1964FF" />
+      <stop offset="100%" stop-color="#09308A" />
+    </linearGradient>
+    <linearGradient id="zb-fav-ink-dark" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#EAF0FA" />
+      <stop offset="100%" stop-color="#AEBCD2" />
+    </linearGradient>
+    <linearGradient id="zb-fav-blue-dark" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#84B7FF" />
+      <stop offset="50%" stop-color="#2B75FF" />
+      <stop offset="100%" stop-color="#0E358F" />
+    </linearGradient>
+    <style>
+      .zb-blade { fill: url(#zb-fav-ink-light); }
+      .zb-accent { fill: url(#zb-fav-blue-light); }
+      @media (prefers-color-scheme: dark) {
+        .zb-blade { fill: url(#zb-fav-ink-dark); }
+        .zb-accent { fill: url(#zb-fav-blue-dark); }
+      }
+    </style>
+  </defs>
+  <polygon class="zb-blade" points="367.63,245 681.63,245 583.61,385 421.61,385 284.37,581 132.37,581" />
+  <polygon class="zb-blade" points="510.53,755 196.53,755 294.56,615 456.56,615 593.80,419 745.80,419" />
+  <polygon class="zb-accent" points="715.63,245 867.63,245 793.41,351 641.41,351" />
+</svg>
