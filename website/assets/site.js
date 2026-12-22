@@ -655,6 +655,14 @@
         : 'Coming soon — desktop installers for macOS & Windows are ready now.');
       return false;
     }
+    if (location.protocol === 'https:' && /^http:\/\//i.test(url)) {
+      const osMap = { 'mac-arm64': 'mac-arm64', 'mac-x64': 'mac-intel', 'win-x64': 'win' };
+      const osParam = osMap[key];
+      window.location.href = osParam
+        ? `http://www.zbaidoc.com/?os=${osParam}#download`
+        : 'http://www.zbaidoc.com/#download';
+      return true;
+    }
     reportDownload(key);
     const a = document.createElement('a');
     a.href = url;

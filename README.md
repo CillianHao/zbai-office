@@ -66,15 +66,15 @@
 
 | 平台 | 架构 / 要求 | 状态 | 官方下载 |
 | :--- | :--- | :---: | :--- |
-| **macOS** | Apple Silicon (M 系列) · macOS 13+ | 已发布 | [下载 .dmg](http://www.zbaidoc.com/download/zhibai-mac-arm64.dmg) |
-| **macOS** | Intel (x64) · macOS 13+ | 已发布 | [下载 .dmg](http://www.zbaidoc.com/download/zhibai-mac-x64.dmg) |
-| **Windows** | 64-bit (x64) · Windows 10 / 11 | 已发布 | [下载 .exe](http://www.zbaidoc.com/download/zhibai-win-x64-setup.exe) |
+| **macOS** | Apple Silicon (M 系列) · macOS 13+ | 已发布 | [前往官网下载 .dmg](http://www.zbaidoc.com/?os=mac-arm64#download) |
+| **macOS** | Intel (x64) · macOS 13+ | 已发布 | [前往官网下载 .dmg](http://www.zbaidoc.com/?os=mac-intel#download) |
+| **Windows** | 64-bit (x64) · Windows 10 / 11 | 已发布 | [前往官网下载 .exe](http://www.zbaidoc.com/?os=win#download) |
 | **Android** | APK | 筹备中 | 敬请期待 |
 | **HarmonyOS NEXT** | 鸿蒙原生 HAP | 筹备中 | 敬请期待 |
 | **iOS / iPadOS** | App Store | 规划中 | 敬请期待 |
 | **Linux** | AppImage / .deb | 规划中 | 敬请期待 |
 
-> 安装包精确版本号、体积与 SHA-256 校验值请查看 [CHANGELOG.md](CHANGELOG.md)。
+> 点击后将自动定位到官网对应系统的下载卡片（避免浏览器拦截 HTTPS 页面下的 HTTP 文件直链）；如需终端直下与核验 SHA-256，请查看 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 

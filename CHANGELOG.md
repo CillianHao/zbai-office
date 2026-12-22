@@ -18,17 +18,23 @@
 
 | 平台 | 文件名 | 大小 | SHA-256 | 下载 |
 | :--- | :--- | :---: | :--- | :--- |
-| macOS (Apple Silicon) | `zhibai-0.19.1-mac-arm64.dmg` | 262 MB | `5557454ca36a1921f1930822a0ce77998d3ba3a28c231a0ec988c1631c084fc8` | [下载](http://www.zbaidoc.com/download/zhibai-0.19.1-mac-arm64.dmg) |
-| macOS (Intel) | `zhibai-0.19.1-mac-x64.dmg` | 271 MB | `af1eab05821670b46b9dd2e700742ef7d0cd2519a996f41daa3eb6b03d13a1f7` | [下载](http://www.zbaidoc.com/download/zhibai-0.19.1-mac-x64.dmg) |
-| Windows (64-bit) | `zhibai-0.19.1-win-x64-setup.exe` | 194 MB | `29e3715001f56e38233ada982ee60f8dfea75fd31e21c4793b49a9c365bef177` | [下载](http://www.zbaidoc.com/download/zhibai-0.19.1-win-x64-setup.exe) |
+| macOS (Apple Silicon) | `zhibai-0.19.1-mac-arm64.dmg` | 262 MB | `5557454ca36a1921f1930822a0ce77998d3ba3a28c231a0ec988c1631c084fc8` | [前往官网下载](http://www.zbaidoc.com/?os=mac-arm64#download) |
+| macOS (Intel) | `zhibai-0.19.1-mac-x64.dmg` | 271 MB | `af1eab05821670b46b9dd2e700742ef7d0cd2519a996f41daa3eb6b03d13a1f7` | [前往官网下载](http://www.zbaidoc.com/?os=mac-intel#download) |
+| Windows (64-bit) | `zhibai-0.19.1-win-x64-setup.exe` | 194 MB | `29e3715001f56e38233ada982ee60f8dfea75fd31e21c4793b49a9c365bef177` | [前往官网下载](http://www.zbaidoc.com/?os=win#download) |
 
-校验示例：
+终端直下与校验示例：
 
 ```bash
-# macOS
+# macOS (Apple Silicon)
+curl -LO http://www.zbaidoc.com/download/zhibai-0.19.1-mac-arm64.dmg
 shasum -a 256 zhibai-0.19.1-mac-arm64.dmg
 
+# macOS (Intel)
+curl -LO http://www.zbaidoc.com/download/zhibai-0.19.1-mac-x64.dmg
+shasum -a 256 zhibai-0.19.1-mac-x64.dmg
+
 # Windows (PowerShell)
+curl.exe -LO http://www.zbaidoc.com/download/zhibai-0.19.1-win-x64-setup.exe
 Get-FileHash .\zhibai-0.19.1-win-x64-setup.exe -Algorithm SHA256
 ```
 
