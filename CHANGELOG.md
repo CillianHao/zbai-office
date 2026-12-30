@@ -6,6 +6,52 @@
 
 ---
 
+## v0.19.3（2026-12-29）
+
+### 主要更新
+
+1. **新增文本/日志大文件「极速视图」**：大文件秒开虚拟滚动浏览，工具栏支持一键切换完整编辑模式。
+2. **新增多编码自动识别与无损保存**：支持 GB18030 / GBK / Big5 / UTF-16 / Shift_JIS / EUC-KR 等常见编码，告别中文乱码。
+3. **新增标签页休眠与固定功能**：后台标签自动休眠释放内存，支持固定常用标签与打开文档后停留首页设置。
+4. **办公与 AI 能力升级**：画板新增思维导图与表格数据绘图能力，AI 模型中心补齐腾讯混元 Hy4 与 Ling 3.x 支持。
+5. **界面焕新**：设置页升级为极简卡片与胶囊开关，新增底部快捷键提示条开关及「关于知白办公」弹窗。
+6. **问题修复与优化**：修复若干 bug，优化主题配色、多语言、窗口缩放及各编辑器使用体验。
+
+### 官方安装包与 SHA-256 校验
+
+| 平台 | 文件名 | 大小 | SHA-256 | 下载 |
+| :--- | :--- | :---: | :--- | :--- |
+| macOS (Apple Silicon) | `zhibai-0.19.3-mac-arm64.dmg` | 210 MB | `83f9bf4136d271bb312bef527bb95607651d76c9af57ac339174b9a95859026e` | [前往官网下载](http://www.zbaidoc.com/?os=mac-arm64#download) |
+| macOS (Intel) | `zhibai-0.19.3-mac-x64.dmg` | 219 MB | `b3c889130b454d35361a06a550eddfe8a7370560a16718997be15cbac59a4520` | [前往官网下载](http://www.zbaidoc.com/?os=mac-intel#download) |
+| Windows (64-bit) | `zhibai-0.19.3-win-x64-setup.exe` | 175 MB | `10a59cf1370c27b4500cfab73518d2fd4ec211a6ba72ce5cbc3c53a4720e096c` | [前往官网下载](http://www.zbaidoc.com/?os=win#download) |
+
+终端直下与校验示例：
+
+```bash
+# macOS (Apple Silicon)
+curl -LO http://www.zbaidoc.com/download/zhibai-0.19.3-mac-arm64.dmg
+shasum -a 256 zhibai-0.19.3-mac-arm64.dmg
+
+# macOS (Intel)
+curl -LO http://www.zbaidoc.com/download/zhibai-0.19.3-mac-x64.dmg
+shasum -a 256 zhibai-0.19.3-mac-x64.dmg
+
+# Windows (PowerShell)
+curl.exe -LO http://www.zbaidoc.com/download/zhibai-0.19.3-win-x64-setup.exe
+Get-FileHash .\zhibai-0.19.3-win-x64-setup.exe -Algorithm SHA256
+```
+
+---
+
+## v0.19.2（2026-12-24）
+
+1. **Rust 原生宿主与包体瘦身**：用 Rust 原生宿主替代独立 Node 24 sidecar，移除 LOK 残留，落地离线验签与模板加密。
+2. **自定义 AI 支持 OpenAI Responses 协议**：打通桌面端自定义端点配置到内嵌办公编辑器 AI 面板的协议透传。
+3. **办公内核全面升级**：升级内嵌编辑器 AI 交互（会话管理、回滚点、Pages 风格功能区），增强 PDF 增量保存、白板 AI 生图与崩溃保护，并新增内置插件热插拔运行时。
+4. **问题修复**：修复表格中文按拼音排序、HTML 转 DOCX 纯浮动容器内容丢失、`file://` URI 启动打开文档失败、macOS 暗色瓦片色差与 AI 侧栏拖拽抖动、更新弹窗日志区间及长对话 SSE 流式超时中断等问题。
+
+---
+
 ## v0.19.1（2026-12-16）
 
 ### 主要更新

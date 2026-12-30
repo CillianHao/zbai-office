@@ -13,16 +13,16 @@
 
   /* ---------- 下载直链配置（线上优先读取 /download/latest.json） ---------- */
   const DOWNLOAD_URLS = {
-    'mac-arm64': 'http://www.zbaidoc.com/download/zhibai-mac-arm64.dmg',
-    'mac-x64': 'http://www.zbaidoc.com/download/zhibai-mac-x64.dmg',
-    'win-x64': 'http://www.zbaidoc.com/download/zhibai-win-x64-setup.exe',
+    'mac-arm64': '/download/zhibai-mac-arm64.dmg',
+    'mac-x64': '/download/zhibai-mac-x64.dmg',
+    'win-x64': '/download/zhibai-win-x64-setup.exe',
     'android-apk': '',
     'harmony-hap': '',
     'ios-store': '',
     'linux-appimage': '',
   };
   const RELEASE_SIZES = { 'mac-arm64': '', 'mac-x64': '', 'win-x64': '', 'android-apk': '' };
-  let currentVersion = '0.19.1';
+  let currentVersion = '0.19.3';
 
   /* ---------- 双语字典 ---------- */
   const I18N = {
@@ -171,21 +171,21 @@
 
       logKicker: 'CHANGELOG',
       logTitle: '持续迭代，<em>清晰</em>记录。',
-      l1T: 'Rust 原生宿主、内存自动回收与双端无闪烁升级', l1P: '替代 Node 24 Sidecar，落地 Ed25519 离线验签、模板加密与闲置 10 分钟子进程回收。',
+      l1T: '大文件极速视图、多编码自动识别、标签休眠与界面焕新', l1P: '新增文本/日志大文件虚拟滚动极速视图、多编码自动识别与无损保存、标签页休眠与固定、画板思维导图与表格数据绘图、AI 混元 Hy4 与 Ling 3.x 支持及卡片化设置页，修复若干 bug 并全面优化使用体验。',
       l2T: '画板 / Visio 编辑器、本地图片轻处理与 WinRT / Vision OCR', l2P: '支持 .whiteboard / .vsdx / .vsdm 与 6 种护眼画布；升级 Electron 43.9.2 与 Rust 表格引擎。',
       l3T: '通用 zbai CLI、MCP 双协议、22 种语言与 PPT 模板库', l3P: '上线无头 CLI 与 HTTP MCP（10225）实时编辑，支持任意 Agent / Harness 接入。',
 
       footSlogan: '知其白，守其黑。本地优先的 AI 办公与创作工作台。',
       backTopLabel: '返回顶部',
       footCol1: '产品', footCol2: '获取', footCol3: '协议与隐私', footCol4: '联系我们',
-      contactEmail: '邮箱', contactWechat: '微信', contactIssues: '反馈',
+      contactEmail: '邮箱', contactWechat: '微信', contactPhone: '电话',
       contactQrHint: '微信扫码联系',
       contactQrCap: '知白办公客服微信 · 微信号：zbaidoc_support',
       copiedWechat: '已复制微信号：zbaidoc_support',
       footLinkNovel: '小说家模式（开发中）',
       footLinkDl: '系统专属下载', footLinkAll: '全平台下载矩阵',
       legalPrivacy: '隐私政策', legalMember: '会员服务条款', legalThird: '第三方许可声明',
-      footBottomR: 'ZBAI OFFICE v0.19.1 · LOCAL FIRST · ZERO TELEMETRY',
+      footBottomR: 'ZBAI OFFICE v0.19.3 · LOCAL FIRST · ZERO TELEMETRY',
 
       popDesktop: '桌面端 · 现已发布',
       popMobile: '移动与更多平台',
@@ -351,21 +351,21 @@
 
       logKicker: 'CHANGELOG',
       logTitle: 'Steady shipping, <em>clear</em> notes.',
-      l1T: 'Rust native host, idle memory reclaim & flicker-free upgrades', l1P: 'Replaced Node 24 sidecar with Rust host, Ed25519 offline license, encrypted templates & 10-min idle reclaim.',
+      l1T: 'Fast View for large files, multi-encoding auto-detect, tab sleep & refreshed UI', l1P: 'Added virtualized Fast View for large text/log files, multi-encoding detection & lossless UTF-8 save, tab hibernation/pinning, whiteboard mind-maps & table diagrams, Hunyuan Hy4 / Ling 3.x models, card-style settings & polish fixes.',
       l2T: 'Whiteboard / Visio editor, Image Studio & WinRT / Vision OCR', l2P: 'Added .whiteboard / .vsdx / .vsdm with 6 eye-care canvases; upgraded to Electron 43.9.2 & Rust Sheets engine.',
       l3T: 'Universal zbai CLI, dual MCP, 22 languages & PPT library', l3P: 'Shipped headless CLI and HTTP MCP (:10225) live editing for any Agent or Harness.',
 
       footSlogan: 'Clarity in White, Precision in Black. Local-first AI office & creative suite.',
       backTopLabel: 'Back to top',
       footCol1: 'Product', footCol2: 'Get', footCol3: 'Legal & Privacy', footCol4: 'Contact Us',
-      contactEmail: 'Email', contactWechat: 'WeChat', contactIssues: 'Issues',
+      contactEmail: 'Email', contactWechat: 'WeChat', contactPhone: 'Phone',
       contactQrHint: 'Scan on WeChat',
       contactQrCap: 'zbai office WeChat Support · ID: zbaidoc_support',
       copiedWechat: 'Copied WeChat ID: zbaidoc_support',
       footLinkNovel: 'Novelist Mode (In Dev)',
       footLinkDl: 'Recommended Download', footLinkAll: 'All Platforms Matrix',
       legalPrivacy: 'Privacy Policy', legalMember: 'Membership Terms', legalThird: 'Third-Party Notices',
-      footBottomR: 'ZBAI OFFICE v0.19.1 · LOCAL FIRST · ZERO TELEMETRY',
+      footBottomR: 'ZBAI OFFICE v0.19.3 · LOCAL FIRST · ZERO TELEMETRY',
 
       popDesktop: 'Desktop · Available Now',
       popMobile: 'Mobile & More Platforms',
@@ -654,14 +654,6 @@
         ? '该平台安装包正在筹备中，可先下载 macOS / Windows 桌面端'
         : 'Coming soon — desktop installers for macOS & Windows are ready now.');
       return false;
-    }
-    if (location.protocol === 'https:' && /^http:\/\//i.test(url)) {
-      const osMap = { 'mac-arm64': 'mac-arm64', 'mac-x64': 'mac-intel', 'win-x64': 'win' };
-      const osParam = osMap[key];
-      window.location.href = osParam
-        ? `http://www.zbaidoc.com/?os=${osParam}#download`
-        : 'http://www.zbaidoc.com/#download';
-      return true;
     }
     reportDownload(key);
     const a = document.createElement('a');
@@ -980,7 +972,7 @@
     zh: {
       'generate:docx': { tag: 'ZBAI AI · WORD', chip: 'DOCX', cls: 'ftype-doc', file: '产品规划.docx', p: '根据本地资料生成产品规划 Word，含核心对比表与里程碑。', s: ['读取本地书架资料', '匹配 business-plan 技能', '生成排版与表格', '保存并打开 Word'], h: '<h4>2026 产品规划方案</h4><div class="gen-grid2"><div class="gen-mini"><b>核心定位</b><span>7 大原生编辑器 · 零上传</span></div><div class="gen-mini"><b>安全底座</b><span>Rust 宿主 · Ed25519</span></div></div>' },
       'generate:xlsx': { tag: 'ZBAI AI · EXCEL', chip: 'XLSX', cls: 'ftype-xls', file: '营收明细.xlsx', p: '生成 Q1–Q4 营收汇总表，自动写入 SUM 与同比公式。', s: ['规划双工作表', '匹配 budget-planner 技能', 'Rust 公式实时重算', '输出并打开 Excel'], h: '<h4>fx =SUM(B2:E2) → 2,334.4 万</h4><div class="gen-grid2"><div class="gen-mini"><b>会员年卡</b><span>+68.4% YoY</span></div><div class="gen-mini"><b>AI 加油包</b><span>+92.1% YoY</span></div></div>' },
-      'generate:pptx': { tag: 'ZBAI AI · PPT', chip: 'PPTX', cls: 'ftype-ppt', file: '发布评审.pptx', p: '提炼规划方案为 5 页 16:9 汇报 PPT 并套用商务模板。', s: ['提取章节指标', '匹配中文商务模板', '排布 16:9 版式', '导出 .pptx'], h: '<h4>已生成 5 页幻灯片</h4><div class="gen-grid2"><div class="gen-mini"><b>01 封面</b><span>知白办公 v0.19.1</span></div><div class="gen-mini"><b>02 数据</b><span>65 格式 · 19 PDF 工具</span></div></div>' },
+      'generate:pptx': { tag: 'ZBAI AI · PPT', chip: 'PPTX', cls: 'ftype-ppt', file: '发布评审.pptx', p: '提炼规划方案为 5 页 16:9 汇报 PPT 并套用商务模板。', s: ['提取章节指标', '匹配中文商务模板', '排布 16:9 版式', '导出 .pptx'], h: '<h4>已生成 5 页幻灯片</h4><div class="gen-grid2"><div class="gen-mini"><b>01 封面</b><span>知白办公 v0.19.3</span></div><div class="gen-mini"><b>02 数据</b><span>65 格式 · 19 PDF 工具</span></div></div>' },
       'generate:whiteboard': { tag: 'ZBAI AI · WHITEBOARD', chip: 'WB', cls: 'ftype-wb', file: '工作流.whiteboard', p: '在画板绘制离线文档架构图，支持护眼暖纸与 Visio 导出。', s: ['拆解节点与流向', '生成画板对象与画框', '应用护眼主题色', '可插入 Word / PPT'], h: '<h4>4 节点架构画板已就绪</h4><div class="gen-grid2"><div class="gen-mini"><b>兼容导入</b><span>Mermaid / draw.io</span></div><div class="gen-mini"><b>支持导出</b><span>PNG / SVG / .vsdx</span></div></div>' },
       write: { tag: 'ZBAI AI · TRACK CHANGES', chip: 'DOCX', cls: 'ftype-doc', file: '修订模式.docx', p: '润色选中段落，语气更凝练专业并保留红绿修订痕迹。', s: ['锁定当前选区', '凝练商务表达', '写入修订痕迹', '逐条接受或驳回'], h: '<h4>原位修订对照</h4><p style="margin:0"><span class="diff-del">很多分散的软件</span> → <span class="diff-add">7 大原生编辑器与 AI 协作收进同一窗口</span></p>' },
       understand: { tag: 'ZBAI AI · MULTI-DOC', chip: 'PDF+XLS', cls: 'ftype-pdf', file: '跨文档分析', p: '对照白皮书与预算表，提炼 3 条带页码出处的结论。', s: ['本地并行索引', '交叉核对口径', '标注页码/单元格', '可一键写入报告'], h: '<h4>3 条带出处结论</h4><div class="gen-grid2"><div class="gen-mini"><b>增长主力</b><span>年卡 +68.4% · F6</span></div><div class="gen-mini"><b>隐私壁垒</b><span>0 字节上传 · P1</span></div></div>' },
@@ -988,7 +980,7 @@
     en: {
       'generate:docx': { tag: 'ZBAI AI · WORD', chip: 'DOCX', cls: 'ftype-doc', file: 'product-plan.docx', p: 'Draft a Word product plan from local notes with comparison tables.', s: ['Read local library', 'Load business-plan skill', 'Format text & tables', 'Open in Docs editor'], h: '<h4>2026 Product Roadmap</h4><div class="gen-grid2"><div class="gen-mini"><b>Positioning</b><span>7 native editors · offline</span></div><div class="gen-mini"><b>Security</b><span>Rust host · Ed25519</span></div></div>' },
       'generate:xlsx': { tag: 'ZBAI AI · EXCEL', chip: 'XLSX', cls: 'ftype-xls', file: 'revenue.xlsx', p: 'Build Q1–Q4 revenue workbook with SUM formulas and YoY growth.', s: ['Plan dual sheets', 'Load budget-planner skill', 'Recalc via Rust engine', 'Open in Sheets'], h: '<h4>fx =SUM(B2:E2) → ¥23.34M</h4><div class="gen-grid2"><div class="gen-mini"><b>Annual Plan</b><span>+68.4% YoY</span></div><div class="gen-mini"><b>AI Pack</b><span>+92.1% YoY</span></div></div>' },
-      'generate:pptx': { tag: 'ZBAI AI · PPT', chip: 'PPTX', cls: 'ftype-ppt', file: 'launch-deck.pptx', p: 'Turn the plan into a 5-slide 16:9 deck using a clean template.', s: ['Extract metrics', 'Apply slide template', 'Compose 16:9 layouts', 'Export .pptx'], h: '<h4>5 Slides Generated</h4><div class="gen-grid2"><div class="gen-mini"><b>01 Cover</b><span>zbai office v0.19.1</span></div><div class="gen-mini"><b>02 Stats</b><span>65 Formats · 19 PDF Tools</span></div></div>' },
+      'generate:pptx': { tag: 'ZBAI AI · PPT', chip: 'PPTX', cls: 'ftype-ppt', file: 'launch-deck.pptx', p: 'Turn the plan into a 5-slide 16:9 deck using a clean template.', s: ['Extract metrics', 'Apply slide template', 'Compose 16:9 layouts', 'Export .pptx'], h: '<h4>5 Slides Generated</h4><div class="gen-grid2"><div class="gen-mini"><b>01 Cover</b><span>zbai office v0.19.3</span></div><div class="gen-mini"><b>02 Stats</b><span>65 Formats · 19 PDF Tools</span></div></div>' },
       'generate:whiteboard': { tag: 'ZBAI AI · WHITEBOARD', chip: 'WB', cls: 'ftype-wb', file: 'flow.whiteboard', p: 'Draw a local-first architecture board ready for Visio export.', s: ['Map nodes & edges', 'Create frame layout', 'Apply eye-care theme', 'Insert to Word / PPT'], h: '<h4>4-Node Board Ready</h4><div class="gen-grid2"><div class="gen-mini"><b>Import</b><span>Mermaid / draw.io</span></div><div class="gen-mini"><b>Export</b><span>PNG / SVG / .vsdx</span></div></div>' },
       write: { tag: 'ZBAI AI · TRACK CHANGES', chip: 'DOCX', cls: 'ftype-doc', file: 'tracked.docx', p: 'Polish the selected paragraph concisely with tracked changes.', s: ['Lock selection', 'Refine phrasing', 'Write red/green diff', 'Accept inline'], h: '<h4>Inline Revision</h4><p style="margin:0"><span class="diff-del">scattered tools</span> → <span class="diff-add">7 native editors unified offline</span></p>' },
       understand: { tag: 'ZBAI AI · MULTI-DOC', chip: 'PDF+XLS', cls: 'ftype-pdf', file: 'synthesis', p: 'Compare whitepaper and budget sheet with cited page references.', s: ['Index locally', 'Cross-check KPIs', 'Attach page refs', 'Insert into report'], h: '<h4>3 Cited Takeaways</h4><div class="gen-grid2"><div class="gen-mini"><b>Top Growth</b><span>Annual +68.4% · F6</span></div><div class="gen-mini"><b>Privacy</b><span>0 bytes uploaded · P1</span></div></div>' },
@@ -1186,6 +1178,11 @@ zbai whiteboard info   arch.whiteboard`,
     const scrolled = window.scrollY > 60;
     topbar?.classList.toggle('is-scrolled', scrolled);
     backTopBtn?.classList.toggle('is-show', scrolled);
+    if (!scrolled) closePops();
+    if (navSplit) {
+      navSplit.setAttribute('aria-hidden', String(!scrolled));
+      navSplit.inert = !scrolled;
+    }
   };
   window.addEventListener('scroll', syncScrollUI, { passive: true });
   syncScrollUI();

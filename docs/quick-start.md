@@ -21,10 +21,10 @@
 
 ```bash
 # macOS
-shasum -a 256 zhibai-0.19.1-mac-arm64.dmg
+shasum -a 256 zhibai-0.19.3-mac-arm64.dmg
 
 # Windows (PowerShell)
-Get-FileHash .\zhibai-0.19.1-win-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\zhibai-0.19.3-win-x64-setup.exe -Algorithm SHA256
 ```
 
 ### 安装方式

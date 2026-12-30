@@ -6,7 +6,7 @@
 
 **知其白，守其黑 — 本地优先的 AI 原生离线办公与创作工作台**
 
-[![Version](https://img.shields.io/badge/version-v0.19.1-3b82f6.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.19.3-3b82f6.svg)](CHANGELOG.md)
 [![macOS](https://img.shields.io/badge/macOS-13%2B%20(arm64%20%7C%20x64)-111626.svg)](http://www.zbaidoc.com/#download)
 [![Windows](https://img.shields.io/badge/Windows-10%2F11%20(x64)-111626.svg)](http://www.zbaidoc.com/#download)
 [![Privacy](https://img.shields.io/badge/隐私-0%20字节文档上传-10b981.svg)](legal/PRIVACY.md)
@@ -22,13 +22,13 @@
 
 ## 核心亮点
 
-- **7 大原生编辑器 + 图片轻处理工作台**：将 Word（`.docx`/`.doc`）、Excel（`.xlsx`/`.xls`）、PPT（`.pptx`/`.ppt`）、PDF、画板 / Visio（`.whiteboard`/`.vsdx`/`.vsdm`）、Markdown、HTML 以及本地图片轻处理工作台收进同一窗口。
+- **7 大原生编辑器 + 图片轻处理工作台**：将 Word（`.docx`/`.doc`）、Excel（`.xlsx`/`.xls`）、PPT（`.pptx`/`.ppt`）、PDF、画板 / Visio（`.whiteboard`/`.vsdx`/`.vsdm`，支持思维导图与表格数据绘图）、Markdown、HTML 以及本地图片轻处理工作台收进同一窗口；文本/日志大文件内置虚拟滚动「极速视图」，支持 GB18030 / GBK / Big5 / UTF-16 / Shift_JIS / EUC-KR 等多编码自动识别与无损保存。
 - **65 种真实支持文件格式**：覆盖主流 Office 文档、PDF 与画板、电子书与标记文档、12 种图片格式及 34 种文本/配置/代码格式，本地秒开。
-- **AI 工坊**：一句话生成 Word / Excel / PPT / 画板，选中原位修订追踪，跨文档 `@` 引用与页码溯源问答；内置 **42 项开箱 AI 专业技能**，支持在官方 AI 额度、**41+ 自定义模型（BYO API Key）** 与 **本地 Ollama** 之间自由切换。
+- **AI 工坊**：一句话生成 Word / Excel / PPT / 画板，选中原位修订追踪，跨文档 `@` 引用与页码溯源问答；支持 OpenAI Responses 协议、**42 项开箱 AI 专业技能**与内置插件热插拔，可在官方 AI 额度、**41+ 自定义模型（BYO API Key，含腾讯混元 Hy4 与 Ling 3.x）** 与 **本地 Ollama** 之间自由切换。
 - **19 项离线 PDF 专业工具箱**：涵盖格式转换（6）、页面整理（5）、端侧智能（3）与安全脱敏（5），全部在本地完成，零文件上传。
 - **端侧离线语音工坊（sherpa-onnx）**：实时双录转写、说话人分离、4 套纪要模板、有声书渲染、声音克隆与自定义发音词典，音频全程不离本机。
 - **通用 Agent & Harness 集成**：内置无头 `zbai` CLI 与双协议 MCP（stdio + HTTP `:10225`），兼容 DeepSeek Harness、ChatGPT、Claude Code / Desktop、Cursor、OpenAI Codex、Gemini CLI、GitHub Copilot、OpenCode、Antigravity 等支持 CLI / Skill / MCP 的智能体。
-- **隐私与性能底座**：文档 0 字节上传、Rust 原生宿主 + 闲置 10 分钟子进程内存自动回收、Keychain / DPAPI 凭据加密、Ed25519 离线签名许可、无遥测 / 无广告 / 无埋点。
+- **隐私与性能底座**：文档 0 字节上传、Rust 原生宿主 + 标签页休眠与固定（闲置自动释放内存）、Keychain / DPAPI 凭据加密、Ed25519 离线签名许可、模板加密、无遥测 / 无广告 / 无埋点，搭配极简卡片与胶囊开关设置页。
 - **知白 Light / 守黑 Dark 双主题 & 22 种语言（含 RTL）**：原子无闪烁主题切换，支持传统节日皮肤与离线中文 PPT 模板库。
 - **小说家模式（开发中）**：可选开启的独立长篇创作扩展（AI 5 步开书 / 三级大纲 / 交互关系图谱 / 沉浸码字台），关闭时对日常办公零残留。
 
